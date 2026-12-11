@@ -1,0 +1,62 @@
+digraph UML {
+graph [rankdir=TB, splines=polyline, nodesep=0.35, ranksep=0.65, bgcolor="white", fontname="DejaVu Sans", label="C8  |  Building access control – class diagram", labelloc=t, fontsize=24, dpi=160];
+node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+edge [fontname="DejaVu Sans", fontsize=9, color="#52647b", arrowsize=0.75];
+subgraph cluster_model { label="model"; color="#ccd5e1"; style="rounded";
+AccessCard [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7"><B>AccessCard</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- final int id<BR ALIGN="LEFT"/>- final Person owner<BR ALIGN="LEFT"/>- boolean active<BR ALIGN="LEFT"/>- final Set&lt;Zone&gt; zones</TD></TR><HR/><TR><TD ALIGN="LEFT">+ AccessCard(int, Person, boolean, Set&lt;Zone&gt;)<BR ALIGN="LEFT"/>+ int getId()<BR ALIGN="LEFT"/>+ Person getOwner()<BR ALIGN="LEFT"/>+ boolean isActive()<BR ALIGN="LEFT"/>+ Set&lt;Zone&gt; getZones()<BR ALIGN="LEFT"/>+ void setActive(boolean)<BR ALIGN="LEFT"/>+ void grant(Zone)<BR ALIGN="LEFT"/>+ void revoke(Zone)<BR ALIGN="LEFT"/>+ boolean allows(Zone)<BR ALIGN="LEFT"/>+ String toString()</TD></TR></TABLE>>];
+AccessLog [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7"><B>AccessLog</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- final LocalDateTime time<BR ALIGN="LEFT"/>- final int cardId<BR ALIGN="LEFT"/>- final int personId<BR ALIGN="LEFT"/>- final int doorId<BR ALIGN="LEFT"/>- final Zone zone<BR ALIGN="LEFT"/>- final boolean granted<BR ALIGN="LEFT"/>- final String reason</TD></TR><HR/><TR><TD ALIGN="LEFT">+ AccessLog(LocalDateTime, int, int, int, Zone, boolean, String)<BR ALIGN="LEFT"/>+ LocalDateTime getTime()<BR ALIGN="LEFT"/>+ int getCardId()<BR ALIGN="LEFT"/>+ int getPersonId()<BR ALIGN="LEFT"/>+ int getDoorId()<BR ALIGN="LEFT"/>+ Zone getZone()<BR ALIGN="LEFT"/>+ boolean isGranted()<BR ALIGN="LEFT"/>+ String getReason()<BR ALIGN="LEFT"/>+ String toString()</TD></TR></TABLE>>];
+Door [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7"><B>Door</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- final int id<BR ALIGN="LEFT"/>- final Zone zone</TD></TR><HR/><TR><TD ALIGN="LEFT">+ Door(int, Zone)<BR ALIGN="LEFT"/>+ int getId()<BR ALIGN="LEFT"/>+ Zone getZone()<BR ALIGN="LEFT"/>+ String toString()</TD></TR></TABLE>>];
+Employee [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7"><B>Employee</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT">+ Employee(int, String)<BR ALIGN="LEFT"/>+ String getRole()<BR ALIGN="LEFT"/>+ Set&lt;Zone&gt; defaultZones()</TD></TR></TABLE>>];
+Guard [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7"><B>Guard</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT">+ Guard(int, String)<BR ALIGN="LEFT"/>+ String getRole()<BR ALIGN="LEFT"/>+ Set&lt;Zone&gt; defaultZones()</TD></TR></TABLE>>];
+Person [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7">«abstract»<BR/><B>Person</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- final int id<BR ALIGN="LEFT"/>- final String name</TD></TR><HR/><TR><TD ALIGN="LEFT"># Person(int, String)<BR ALIGN="LEFT"/>+ int getId()<BR ALIGN="LEFT"/>+ String getName()<BR ALIGN="LEFT"/>+ abstract String getRole()<BR ALIGN="LEFT"/>+ abstract Set&lt;Zone&gt; defaultZones()<BR ALIGN="LEFT"/>+ int compareTo(Person)<BR ALIGN="LEFT"/>+ String toString()</TD></TR></TABLE>>];
+Visitor [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7"><B>Visitor</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT">+ Visitor(int, String)<BR ALIGN="LEFT"/>+ String getRole()<BR ALIGN="LEFT"/>+ Set&lt;Zone&gt; defaultZones()</TD></TR></TABLE>>];
+Zone [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7">«enum»<BR/><B>Zone</B></TD></TR><HR/><TR><TD ALIGN="LEFT">ENTRANCE<BR ALIGN="LEFT"/>OFFICE<BR ALIGN="LEFT"/>MEETING_ROOM<BR ALIGN="LEFT"/>SERVER_ROOM<BR ALIGN="LEFT"/>SECURITY_ROOM</TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR></TABLE>>];
+}
+subgraph cluster_repository { label="repository"; color="#ccd5e1"; style="rounded";
+FileStorage [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7"><B>FileStorage</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- final Path path</TD></TR><HR/><TR><TD ALIGN="LEFT">+ FileStorage(Path)<BR ALIGN="LEFT"/>+ boolean load(Repository&lt;Person&gt;, Repository&lt;AccessCard&gt;, Repository&lt;Door&gt;, List&lt;AccessLog&gt;) throws IOException<BR ALIGN="LEFT"/>- boolean parseBoolean(String)<BR ALIGN="LEFT"/>+ void save(Repository&lt;Person&gt;, Repository&lt;AccessCard&gt;, Repository&lt;Door&gt;, List&lt;AccessLog&gt;) throws IOException</TD></TR></TABLE>>];
+MemoryRepository [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7"><B>MemoryRepository&lt;T&gt;</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- final Map&lt;Integer, T&gt; items</TD></TR><HR/><TR><TD ALIGN="LEFT">+ MemoryRepository()<BR ALIGN="LEFT"/>+ void add(int, T)<BR ALIGN="LEFT"/>+ T find(int)<BR ALIGN="LEFT"/>+ List&lt;T&gt; findAll()</TD></TR></TABLE>>];
+Repository [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7">«interface»<BR/><B>Repository&lt;T&gt;</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT">+ abstract void add(int, T)<BR ALIGN="LEFT"/>+ abstract T find(int)<BR ALIGN="LEFT"/>+ abstract List&lt;T&gt; findAll()</TD></TR></TABLE>>];
+}
+subgraph cluster_service { label="service"; color="#ccd5e1"; style="rounded";
+AccessEventListener [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7">«interface»<BR/><B>AccessEventListener</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT">+ abstract void onAccess(AccessLog)</TD></TR></TABLE>>];
+AccessService [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7"><B>AccessService</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- final Repository&lt;AccessCard&gt; cards<BR ALIGN="LEFT"/>- final Repository&lt;Door&gt; doors<BR ALIGN="LEFT"/>- final List&lt;AccessEventListener&gt; listeners</TD></TR><HR/><TR><TD ALIGN="LEFT">+ AccessService(Repository&lt;AccessCard&gt;, Repository&lt;Door&gt;)<BR ALIGN="LEFT"/>+ void addListener(AccessEventListener)<BR ALIGN="LEFT"/>- void validate(AccessCard, Door) throws InvalidCardException, AccessDeniedException<BR ALIGN="LEFT"/>+ AccessLog attempt(int, int)</TD></TR></TABLE>>];
+GuardAlertListener [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7"><B>GuardAlertListener</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT">+ GuardAlertListener()<BR ALIGN="LEFT"/>+ void onAccess(AccessLog)</TD></TR></TABLE>>];
+LogListener [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7"><B>LogListener</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- final List&lt;AccessLog&gt; logs</TD></TR><HR/><TR><TD ALIGN="LEFT">+ LogListener(List&lt;AccessLog&gt;)<BR ALIGN="LEFT"/>+ void onAccess(AccessLog)</TD></TR></TABLE>>];
+ReportService [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7"><B>ReportService</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- final List&lt;AccessLog&gt; logs</TD></TR><HR/><TR><TD ALIGN="LEFT">+ ReportService(List&lt;AccessLog&gt;)<BR ALIGN="LEFT"/>+ List&lt;AccessLog&gt; deniedAttempts()<BR ALIGN="LEFT"/>+ List&lt;AccessLog&gt; personHistory(int)<BR ALIGN="LEFT"/>+ Map&lt;Zone, Long&gt; successfulByZone()</TD></TR></TABLE>>];
+}
+subgraph cluster_exception { label="exception"; color="#ccd5e1"; style="rounded";
+AccessDeniedException [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7"><B>AccessDeniedException</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT">+ AccessDeniedException(String)</TD></TR></TABLE>>];
+InvalidCardException [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7"><B>InvalidCardException</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT">+ InvalidCardException(String)</TD></TR></TABLE>>];
+}
+subgraph cluster_ui { label="ui"; color="#ccd5e1"; style="rounded";
+ConsoleMenu [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7"><B>ConsoleMenu</B></TD></TR><HR/><TR><TD ALIGN="LEFT">- final Scanner scanner<BR ALIGN="LEFT"/>- final Repository&lt;Person&gt; people<BR ALIGN="LEFT"/>- final Repository&lt;AccessCard&gt; cards<BR ALIGN="LEFT"/>- final Repository&lt;Door&gt; doors<BR ALIGN="LEFT"/>- final List&lt;AccessLog&gt; logs<BR ALIGN="LEFT"/>- final FileStorage storage<BR ALIGN="LEFT"/>- final AccessService access<BR ALIGN="LEFT"/>- final ReportService reports</TD></TR><HR/><TR><TD ALIGN="LEFT">+ ConsoleMenu(Scanner, Repository&lt;Person&gt;, Repository&lt;AccessCard&gt;, Repository&lt;Door&gt;, List&lt;AccessLog&gt;, FileStorage, AccessService)<BR ALIGN="LEFT"/>+ void run()<BR ALIGN="LEFT"/>- void printMenu()<BR ALIGN="LEFT"/>- String input(String)<BR ALIGN="LEFT"/>- int number(String)<BR ALIGN="LEFT"/>- void register()<BR ALIGN="LEFT"/>- void showPeople()<BR ALIGN="LEFT"/>- void issueCard()<BR ALIGN="LEFT"/>- AccessCard selectCard()<BR ALIGN="LEFT"/>- void changePermission()<BR ALIGN="LEFT"/>- void changeStatus()<BR ALIGN="LEFT"/>- void attempt()<BR ALIGN="LEFT"/>- void showLogs()<BR ALIGN="LEFT"/>- void statistics()<BR ALIGN="LEFT"/>- void printItems(List&lt;?&gt;)<BR ALIGN="LEFT"/>- void save() throws IOException</TD></TR></TABLE>>];
+Main [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#53677f"><TR><TD BGCOLOR="#e6eef7"><B>Main</B></TD></TR><HR/><TR><TD ALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT">+ Main()<BR ALIGN="LEFT"/>+ static void main(String[])<BR ALIGN="LEFT"/>- static void seedDemo(Repository&lt;Person&gt;, Repository&lt;AccessCard&gt;, Repository&lt;Door&gt;)</TD></TR></TABLE>>];
+}
+Employee -> Person [arrowhead=empty];
+Visitor -> Person [arrowhead=empty];
+Guard -> Employee [arrowhead=empty];
+MemoryRepository -> Repository [style=dashed,arrowhead=empty];
+LogListener -> AccessEventListener [style=dashed,arrowhead=empty];
+GuardAlertListener -> AccessEventListener [style=dashed,arrowhead=empty];
+AccessCard -> Person [label="owner",taillabel="0..*",headlabel="1"];
+AccessCard -> Zone [label="permissions",headlabel="0..*"];
+Door -> Zone [headlabel="1"];
+AccessLog -> Zone [headlabel="0..1"];
+AccessService -> Repository [label="cards / doors",headlabel="2"];
+AccessService -> AccessEventListener [dir=both,arrowtail=odiamond,arrowhead=none,headlabel="0..*"];
+AccessService -> AccessLog [style=dashed,label="creates"];
+AccessService -> InvalidCardException [style=dashed];
+AccessService -> AccessDeniedException [style=dashed];
+LogListener -> AccessLog [dir=both,arrowtail=odiamond,arrowhead=none,headlabel="0..*"];
+ReportService -> AccessLog [headlabel="0..*"];
+ConsoleMenu -> ReportService [dir=both,arrowtail=diamond,arrowhead=none,headlabel="1"];
+ConsoleMenu -> AccessService [headlabel="1"];
+ConsoleMenu -> Repository [headlabel="3"];
+ConsoleMenu -> FileStorage [headlabel="1"];
+ConsoleMenu -> AccessLog [headlabel="0..*"];
+FileStorage -> Repository [style=dashed,label="load / save"];
+FileStorage -> AccessLog [style=dashed];
+Main -> ConsoleMenu [style=dashed,label="creates"];
+Main -> MemoryRepository [style=dashed];
+Main -> FileStorage [style=dashed];
+}

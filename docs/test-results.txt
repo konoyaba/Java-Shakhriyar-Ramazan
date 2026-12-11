@@ -1,0 +1,18 @@
+PASS: Employee enters office
+PASS: Visitor denied server room
+PASS: Guard enters server room
+PASS: Blocked card denied
+PASS: Unknown card denied
+PASS: Unknown door denied
+PASS: Granted permission works
+PASS: Revoked permission works
+PASS: All attempts logged; only denials alert
+PASS: Denial report
+PASS: Person history
+PASS: Zone report
+PASS: Missing file handled
+PASS: File reloaded
+PASS: Roles, cards, doors and logs preserved
+PASS: Corrupt data rejected
+PASS: Duplicate ID rejected
+Passed 17 checks.
